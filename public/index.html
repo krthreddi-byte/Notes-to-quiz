@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes to Quiz – AI Powered Study Assistant</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVIGATION BAR ============ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">📝 Notes<span>2</span>Quiz</a>
+      <button id="menuBtn" class="menu-btn" aria-label="Toggle menu">☰</button>
+      <nav id="navLinks" class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#create">Create Quiz</a>
+        <a href="#history">History</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-viewport">
+    <!-- ============ HERO ============ -->
+    <section id="home" class="hero page-view active" data-view="home">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="container hero-inner">
+        <span class="pill">🤖 Powered by Gemini AI</span>
+        <h1>Notes to Quiz</h1>
+        <p class="hero-sub">AI Powered Study Assistant</p>
+        <p class="hero-text">
+          Paste your study notes or upload a PDF and instantly get practice questions with answers and explanations.
+          Study smarter, not harder.
+        </p>
+        <div class="hero-buttons">
+          <a href="#create" class="btn">Create My Quiz</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section id="features" class="section page-view" data-view="features">
+      <div class="container">
+        <h2 class="section-title">Why students love it</h2>
+        <div class="grid-3">
+          <div class="card feature">
+            <div class="icon">✍️</div>
+            <h3>Paste or Upload PDF</h3>
+            <p>Copy notes from class, upload a PDF lecture file, or use sample notes.</p>
+          </div>
+          <div class="card feature">
+            <div class="icon">🧠</div>
+            <h3>AI Makes Questions</h3>
+            <p>Get MCQs with four options and True/False questions in seconds.</p>
+          </div>
+          <div class="card feature">
+            <div class="icon">📊</div>
+            <h3>Learn From Results</h3>
+            <p>See your score, restart anytime, and export TXT notes.</p>
+          </div>
+        </div>
+        <div class="view-footer-nav">
+          <a href="#home" class="btn btn-outline">← Home</a>
+          <a href="#create" class="btn">Create Quiz →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CREATE QUIZ (dashboard) ============ -->
+    <section id="create" class="section section-alt page-view" data-view="create">
+      <div class="container">
+        <h2 class="section-title">Quiz Dashboard</h2>
+
+        <!-- Panel 1: Notes input + settings -->
+        <div id="setupPanel" class="card panel">
+          <div class="notes-header">
+            <label for="notes" class="label">Notes / PDF</label>
+            <div class="pdf-controls">
+              <label for="pdfInput" class="btn btn-small btn-outline pdf-btn">📎 Upload PDF</label>
+              <input id="pdfInput" type="file" accept=".pdf,application/pdf" class="hidden" />
+              <span id="pdfStatus" class="muted">No PDF selected</span>
+            </div>
+          </div>
+
+          <textarea id="notes" rows="10" maxlength="12000"
+            placeholder="Example: Photosynthesis is the process by which plants make food using sunlight, water and carbon dioxide..."></textarea>
+          <div class="notes-footer">
+            <span id="charCount" class="muted">0 / 12000 characters</span>
+            <div>
+              <button id="sampleBtn" class="link-btn" type="button">Use sample notes</button>
+              <button id="clearBtn" class="link-btn" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div class="settings">
+            <div>
+              <label for="questionCount" class="label">
+                Number of questions: <strong id="countValue">5</strong>
+              </label>
+              <input type="range" id="questionCount" min="1" max="20" value="5" />
+            </div>
+
+            <div>
+              <span class="label">Question type</span>
+              <div class="type-options">
+                <label class="type-card">
+                  <input type="radio" name="qtype" value="mcq" />
+                  <span>🔘 MCQ</span>
+                </label>
+                <label class="type-card">
+                  <input type="radio" name="qtype" value="truefalse" />
+                  <span>✅ True / False</span>
+                </label>
+                <label class="type-card">
+                  <input type="radio" name="qtype" value="mixed" checked />
+                  <span>🎲 Mixed</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <button id="generateBtn" class="btn btn-full" type="button">✨ Generate Quiz</button>
+        </div>
+
+        <!-- Panel 2: Quiz -->
+        <div id="quizPanel" class="card panel hidden">
+          <div class="progress-top">
+            <span id="progressText">Question 1 of 5</span>
+            <div class="quiz-badges">
+              <span id="timerText" class="pill pill-small">⏱ 00:00</span>
+              <span id="questionType" class="pill pill-small">Multiple Choice</span>
+            </div>
+          </div>
+          <div class="progress-bar"><div id="progressFill"></div></div>
+
+          <div id="questionCard" class="question-card">
+            <h3 id="questionText">Question</h3>
+            <div id="optionsBox" class="options"></div>
+          </div>
+
+          <div class="quiz-nav">
+            <button id="prevBtn" class="btn btn-outline" type="button">← Previous</button>
+            <button id="nextBtn" class="btn" type="button">Next →</button>
+            <button id="submitBtn" class="btn btn-success hidden" type="button">Submit Quiz ✔</button>
+          </div>
+        </div>
+
+        <!-- Panel 3: Result -->
+        <div id="resultPanel" class="card panel hidden">
+          <div class="result-top">
+            <div id="scoreCircle" class="score-circle">
+              <div class="score-inner">
+                <strong id="scoreText">0/0</strong>
+                <span id="percentText" class="muted">0%</span>
+              </div>
+            </div>
+            <h3 id="resultMessage">Result</h3>
+            <div class="stats">
+              <span class="stat stat-ok">✔ Correct: <b id="correctCount">0</b></span>
+              <span class="stat stat-bad">✘ Wrong: <b id="wrongCount">0</b></span>
+            </div>
+          </div>
+
+          <div class="result-buttons">
+            <button id="exportTxtBtn" class="btn btn-outline" type="button">⬇ Export TXT</button>
+            <button id="restartBtn" class="btn" type="button">🔄 Restart Quiz</button>
+            <button id="newQuizBtn" class="btn btn-outline" type="button">📄 New Notes</button>
+          </div>
+
+          <h3 class="review-title">Review your answers</h3>
+          <div id="reviewList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HISTORY ============ -->
+    <section id="history" class="section page-view" data-view="history">
+      <div class="container">
+        <h2 class="section-title">Recent Quiz History</h2>
+        <div class="card panel">
+          <div id="historyList"></div>
+          <div class="history-actions">
+            <button id="clearHistoryBtn" class="link-btn" type="button">Clear history</button>
+            <a href="#create" class="btn btn-small">Create New Quiz</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Notes to Quiz – AI Powered Study Assistant · Hackathon Project · <span id="year"></span></p>
+  </footer>
+
+  <!-- Loading overlay and error message -->
+  <div id="loading" class="loading hidden">
+    <div class="spinner"></div>
+    <p id="loadingText">AI is reading your notes and creating questions...</p>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
